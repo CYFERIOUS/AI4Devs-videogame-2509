@@ -1,0 +1,38 @@
+Casos de Uso del Asistente Inteligente
+
+    Generación de casos de prueba manuales: el asistente es capaz de crear casos de prueba detallados a partir de requisitos o especificaciones proporcionadas. Utiliza modelos de lenguaje para interpretar estas descripciones y generar escenarios de prueba en formato Gherkin.
+    Conversión de pruebas manuales a scripts automatizados: si los casos de prueba ya están disponibles en formato Gherkin o en texto plano, el asistente los transforma en scripts automatizados utilizando el patrón Screenplay en Java. Genera código bien estructurado, definiendo actores, tareas y preguntas, y siguiendo las mejores prácticas de automatización.
+    Análisis de código y sugerencias de pruebas unitarias: al recibir el código fuente en Java, el asistente analiza la lógica y sugiere pruebas unitarias con JUnit. Considera casos límite y posibles excepciones para mejorar la cobertura y calidad del código.
+    Generación de datos de prueba con cobertura Pairwise: a partir de un conjunto de variables y sus valores en formato JSON, el asistente genera combinaciones de datos de prueba optimizadas utilizando la técnica de pairwise. Esto permite una cobertura eficiente sin necesidad de probar todas las combinaciones posibles, reduciendo así el tiempo y esfuerzo requerido.
+
+Retos Técnicos y Soluciones Implementadas
+
+Durante el desarrollo del asistente, Danilo enfrentó diversos desafíos técnicos, abordándolos con soluciones innovadoras:
+
+    Integración con modelos de lenguaje a través de Ollama: se utilizó Ollama para ejecutar modelos de lenguaje como LLaMA-3.1 de forma local, brindando flexibilidad y control sobre el modelo.
+    Manejo de respuestas en streaming:la interacción con Ollama se realizó en modo streaming, recibiendo respuestas en fragmentos JSON línea por línea. Para manejar esto, se adaptó el cliente API en Python mediante la librería requests con stream=True.
+
+    response = requests.post(url, json=payload, stream=True) for line in response.iter_lines():    if line:        data = json.loads(line.decode('utf-8'))        # Procesar el fragmento de respuesta
+
+    Parsing de JSON en entradas multilínea:se implementó la capacidad de aceptar datos JSON desde la consola en formato multilínea, ensamblando las líneas ingresadas para formar una estructura válida.
+
+    lines = [] while True:    line = input()    if line.strip() == '':        break    lines.append(line) variables_input = '\n'.join(lines)
+
+    Estructura del proyecto y manejo de imports en Python: se organizó el proyecto en módulos (cli.py, assistant.py, api_client.py) y se optimizó el manejo de imports relativos y absolutos en Python.
+
+    Compatibilidad con OpenSSL y urllib3: para evitar advertencias relacionadas con OpenSSL al usar urllib3 v2, se actualizó el entorno de Python y se aseguró la compatibilidad con versiones seguras de OpenSSL.
+    Generación de combinaciones Pairwise: en lugar de utilizar librerías externas como AllPairs, se diseñó un prompt optimizado para que el modelo de lenguaje generara combinaciones de datos de prueba de manera eficiente.
+    Interacción en la consola: se mejoró la experiencia del usuario en la consola mediante validaciones de entrada y mensajes informativos para guiar el uso del asistente.
+
+Aprendizajes y Futuro del Proyecto
+
+Este proyecto no solo demostró la aplicabilidad de la inteligencia artificial en herramientas de desarrollo, sino que también resaltó la importancia de la flexibilidad y la persistencia para superar los desafíos técnicos.
+
+De cara al futuro, Danilo planea:
+
+    Ampliar la compatibilidad: integrar más lenguajes de programación y frameworks de testing, como Python con PyTest, para hacer el asistente más versátil.
+    Mejorar la interfaz de usuario: desarrollar una versión con interfaz gráfica para facilitar su uso por parte de personas no técnicas.
+    Optimizar el rendimiento: explorar mejoras en la eficiencia del procesamiento de respuestas y la gestión de excepciones.
+    Fomentar la colaboración abierta: evaluar la posibilidad de abrir el proyecto a la comunidad para que otros puedan contribuir y enriquecer la herramienta.
+
+El asistente inteligente desarrollado por Danilo Alarcón representa un claro ejemplo de cómo la inteligencia artificial puede optimizar los procesos de testing de software, ofreciendo soluciones eficientes y automatizadas a los desafíos comunes del sector.

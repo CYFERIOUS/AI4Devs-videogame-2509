@@ -1,0 +1,53 @@
+1. Qué es Test-Driven Development (TDD)?
+
+El Desarrollo Guiado por Pruebas (TDD, por sus siglas en inglés) es una metodología de programación que implica redactar las pruebas (usualmente unitarias) inicialmente, seguido de la creación del código fuente que debe superar estas pruebas de manera exitosa, y finalmente, la refactorización del código ya desarrollado.
+
+Este ciclo se conoce como Red-Green-Refactor:
+
+
+    Rojo: hacer la prueba (falla ya que no hay respaldo de código)
+    Verde: hacer que la prueba pase creando el código adecuado
+    Refactor: mejorar el código creado sin perder el estado verde
+
+Ejemplo Práctico: Crear un test para una función que suma dos números y luego implementar esa función.
+
+// Test para suma
+test ('suma dos números', () => {
+    expect(suma(1, 2)).toBe(3);
+});
+
+// Implementación inicial
+function suma(a, b) {
+    return a + b;
+}
+
+Esta técnica contribuye a lograr un código más sólido, seguro y fácil de mantener, además de permitir un desarrollo más ágil.
+
+TDD fue creado por Kent Beck, el también creador de Extreme Programming y JUnit, y en esencia, se trata de un proceso metódico que se debe seguir. Esto ya lo hace diferente de un simple enfoque en pruebas.
+
+
+2. TDD y su encaje en metodologías ágiles
+
+Con todos los pasos visto hasta ahora, el proceso de desarrollo quedaría de la siguiente manera:
+
+    Se define la historia de usuario.
+    Se detallan los criterios de aceptación de esta historia, desglosándolos lo máximo posible para simplificar cada uno de ellos.
+    Se escoge el criterio de aceptación más simple y se traduce en una prueba unitaria.
+    Se comprueba que la prueba falla.
+    Se escribe el código que hace pasar esta prueba.
+    Se ejecutan todas las pruebas de manera automatizada.
+    Se refactoriza y se limpia el código relativo a esta prueba.
+    Se vuelven a pasar todas las pruebas automatizadas para comprobar que todo sigue funcionando adecuadamente.
+    Volvemos al punto 3, escogemos el siguiente criterio de aceptación y repetimos el ciclo una y otra vez hasta completar la historia de usuario.
+
+3. TDD y sus beneficios en refactoring
+
+Es muy aconsejable adoptar TDD en procesos de refactorización del código, por varias razones:
+
+    Un aspecto crucial es la reducción de defectos; los tests preexistentes garantizan que las modificaciones durante la refactorización no introduzcan nuevos errores, aumentando la fiabilidad del código resultante. 
+    Además, proporciona una confianza notable para realizar cambios. Al tener que pasar los tests después de cada modificación significativa, los desarrolladores se aseguran de que no están afectando la funcionalidad existente, lo que les permite hacer cambios estructurales o de rendimiento con menor riesgo. 
+    El enfoque de TDD también facilita la refactorización iterativa, promoviendo cambios regulares y manejables en lugar de grandes alteraciones, lo que ayuda a mantener el sistema constantemente actualizado y optimizado sin esfuerzos descomunales.
+    Por último, la verificación instantánea que proporciona la ejecución continua de tests es un beneficio inmediato. Cualquier error introducido por cambios recientes es detectado rápidamente, permitiendo correcciones al instante antes de que estos se consoliden en el código.
+
+ En el estudio de caso de este módulo verás una aplicación práctica de TDD en un proceso de refactoring, que te ayudará a entender porqué esta metodología es tan valiosa cuando hay que acometer cambios en una base de código existente.
+

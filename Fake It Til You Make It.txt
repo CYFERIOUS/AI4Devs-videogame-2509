@@ -1,0 +1,69 @@
+Fake It 'Til You Make It es una técnica en el desarrollo guiado por pruebas (TDD) donde, al no tener clara la implementación de una funcionalidad, se "finge" la implementación inicial. Esto se hace devolviendo valores estáticos esperados para pasar el test. Esta técnica permite a los desarrolladores avanzar en el proceso de TDD sin estar bloqueados por la incertidumbre de la implementación. Una vez que el test inicial pasa, se va refinando la implementación hasta que sea funcional y correcta.
+Ventajas:
+
+    Reduce la incertidumbre: Permite continuar con el desarrollo incluso si no se tiene una solución completa desde el principio.
+    Facilita el enfoque incremental: Permite construir la funcionalidad de forma gradual y mejorarla iterativamente.
+    Acelera el ciclo de feedback: Proporciona feedback rápido sobre los test, asegurando que la dirección del desarrollo es correcta.
+
+Desventajas:
+
+    Riesgo de complacencia: Si no se continúa refinando la implementación, se puede quedar con código incompleto o incorrecto.
+    Código temporal: La implementación inicial es temporal y debe ser reemplazada, lo que requiere disciplina para evitar dejar código "fake" en producción.
+
+Ejemplo Práctico:
+
+Consideremos una función que debe obtener el nombre completo de un usuario. Primero, escribimos un test que verifica que la función getFullName retorne el nombre completo al recibir el nombre y apellido del usuario. Para pasar el test, devolvemos un valor estático.
+
+// Test para obtener nombre completo
+ test('obtiene el nombre completo del usuario', () => {
+     expect(getFullName('John', 'Doe')).toBe('John Doe');
+ });
+ 
+ // Implementación falsa
+ function getFullName(firstName, lastName) {
+     return 'John Doe'; // Fake implementation
+ }
+ 
+En este ejemplo, aunque la función getFullName no está implementada correctamente, pasa el test inicial devolviendo el valor esperado de forma estática. A medida que avanzamos, reemplazamos la implementación "fake" con una que utilice los parámetros proporcionados.
+
+// Implementación refinada
+ function getFullName(firstName, lastName) {
+     return `${firstName} ${lastName}`;
+ }
+ 
+Con esta implementación refinada, la función ahora cumple con los requisitos y pasa el test de manera correcta y dinámica.
+Importancia en el Desarrollo Ágil:
+
+La técnica Fake It 'Til You Make It es especialmente valiosa en entornos de desarrollo ágil donde los requisitos pueden cambiar rápidamente y es crucial mantener el ritmo de desarrollo. Este enfoque permite a los desarrolladores obtener una "victoria rápida" al ver que los tests pasan desde el inicio, lo cual puede ser motivador y ayuda a mantener el progreso constante. En equipos ágiles, la capacidad de adaptarse y evolucionar rápidamente es fundamental, y esta técnica proporciona una manera estructurada de manejar la incertidumbre sin detener el flujo de trabajo.
+Colaboración y Confianza:
+
+Además, Fake It 'Til You Make It es útil cuando se trabaja en colaboración con otros desarrolladores. Al tener pruebas que pasan, incluso con implementaciones temporales, se facilita la integración continua y se mantiene la confianza en que el código base no está roto. Esto es crucial en proyectos grandes donde múltiples equipos pueden estar trabajando en diferentes partes del sistema simultáneamente. Mantener un código base estable y que pase todos los tests es vital para la coordinación y la eficiencia del equipo.
+Disciplina y Mejora Continua:
+
+Es importante no quedarse con la implementación falsa por mucho tiempo. La verdadera implementación debe seguir tan pronto como sea posible para asegurar que el código final sea robusto y funcional. La disciplina en TDD requiere que los desarrolladores sigan refinando su código hasta que cumpla con todos los requisitos especificados en las pruebas. Este enfoque incremental y disciplinado no solo mejora la calidad del código, sino que también asegura que cada funcionalidad esté completamente probada y validada antes de considerarla completa.
+Ejemplo de Evolución:
+
+Consideremos un caso más complejo donde se necesita implementar una función para calcular el total de una factura. Empezamos con una implementación falsa para pasar el test inicial.
+
+// Test para calcular el total de la factura
+ test('calcula el total de la factura', () => {
+     expect(calculateTotal([100, 200, 300])).toBe(600);
+ });
+ 
+ // Implementación falsa
+ function calculateTotal(items) {
+     return 600; // Fake implementation
+ }
+ 
+ Aunque esta implementación pasa el test, no es funcional. Luego, refinamos la función para sumar los elementos de la lista.
+
+// Implementación refinada
+ function calculateTotal(items) {
+     return items.reduce((total, item) => total + item, 0);
+ }
+ 
+
+Este ejemplo muestra cómo Fake It 'Til You Make It permite comenzar con una solución simple y luego iterar hacia una implementación correcta y robusta.
+Conclusión:
+
+Fake It 'Til You Make It es una estrategia poderosa dentro de TDD que permite avanzar de manera efectiva y eficiente en el desarrollo de software, manteniendo siempre un ciclo de feedback rápido y constante. Esta técnica es especialmente útil en entornos ágiles y colaborativos, donde la adaptabilidad y la integración continua son clave para el éxito del proyecto. Al utilizar esta técnica, los desarrolladores pueden gestionar la incertidumbre de manera efectiva, asegurando que el código evolucione de forma controlada y disciplinada hacia una solución robusta y funcional.

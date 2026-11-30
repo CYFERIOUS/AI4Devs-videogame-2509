@@ -1,0 +1,43 @@
+ Uso de IA para escribir tests 
+ 
+ Al escribir tests con ayuda de IA, podemos apoyarnos en dos elementos del contexto que usualmente ya están disponibles. Esto no solo ahorra tiempo, sino que también facilita la redacción de prompts más precisos:
+
+    User Story: Proporciona los criterios de aceptación y el comportamiento esperado de la funcionalidad.
+    Contexto del Proyecto: Describe las dependencias, frameworks, patrones de diseño y demás elementos técnicos relevantes.
+
+Un prompt sencillo de ejemplo:
+
+    Eres un experto en testing javascript. Dada la siguiente historia de usuario:[historia de usuario]escribe tests unitarios que garanticen que los criterios de aceptación se cumplen. Utiliza buenas prácticas de testing en la medida de lo posible, y añade todos los casos límite que consideres. Añade comentarios para aclarar a qué criterio de aceptación se refiere cada testContexto del proyecto:[contexto]
+
+Usa este cuando quieras generar varios tests de golpe a partir de una historia de usuario completa.
+
+Si quieres ser más específico, puedes escoger los criterios de aceptación uno por uno y avanzar progresivamente:
+
+    Eres un experto en testing javascript. Dada la siguiente historia de usuario:  [historia de usuario] y el criterio de aceptación[criterio de aceptación]escribe tests unitarios que garanticen que el criterio de aceptación se cumple. Utiliza buenas prácticas de testing en la medida de lo posible, y añade todos los casos límite que consideres.  Contexto del proyecto:  [contexto]
+
+
+Herramientas con IA para generar tests
+
+Además de los prompts manuales, muchas plataformas que integran LLMs están empezando a incluir features nativas para ayudarte a generar tests automáticamente. Esto puede ser un gran apoyo en el flujo de trabajo de desarrolladores que usan IA como copiloto.
+
+Herramientas con comando /test o funcionalidades similares:
+
+Cursor
+
+    Tiene un comando /test que puedes ejecutar directamente sobre una función o archivo.
+    Puede detectar automáticamente los nombres de funciones y escribir pruebas para cada una.
+    Si el archivo tiene comentarios tipo "user story" o "criteria", los incorpora como contexto.
+    Puedes pedirle que refine los tests con distintos niveles de profundidad.
+
+
+Codeium 
+
+    Autocompleta código y también puede generar tests si detecta que estás en un archivo de pruebas.
+    Si usas convenciones de nombre como myFunction.test.js, sugiere pruebas automáticamente.
+
+
+GitHub Copilot Labs: Extensión experimental de GitHub Copilot con features avanzados.
+
+    Tiene una pestaña llamada "Test Generation" donde puedes seleccionar una función y generar tests con un clic.
+    Permite revisar la lógica que usó para construir cada prueba.
+
