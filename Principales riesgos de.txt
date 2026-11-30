@@ -1,0 +1,72 @@
+Principales riesgos de seguridad y privacidad 
+
+Ya hemos visto que los asistentes de código IA representan una herramienta muy valiosa en el desarrollo de aplicaciones, acelerando significativamente el proceso. Sin embargo, es crucial reconocer los riesgos de seguridad, conformidad y privacidad que conllevan su uso. Y los ejecutivos tecnológicos de todo el mundo están al tanto.
+
+La encuesta del Informe Global DevSecOps 2023 de GitLab, que consultó a aproximadamente 1,000 ejecutivos tecnológicos, reveló que la privacidad de datos, la protección de la propiedad intelectual (IP) y la seguridad son las principales preocupaciones de las empresas al adoptar IA.
+
+Las cifras que lo demuestran:
+
+    El 95% priorizan la privacidad y la protección de la propiedad intelectual al seleccionar una herramienta de IA.
+    El 32% de los encuestados dijo estar "muy" o "extremadamente" preocupados por la introducción de IA en el ciclo de vida del desarrollo de software.
+
+Algunos ejemplos de los riesgos que puede acarrear un uso inadecuado de estos asistentes:
+
+    Exposición del código fuente a terceros: Al integrarse directamente con IDEs (Entornos de Desarrollo Integrado) como VS Code, y repositorios de código como Github, los asistentes de código IA pueden acceder y leer el código fuente, a menudo propietario y confidencial.
+    Fugas de credenciales: Los asistentes pueden exponer secretos como contraseñas y tokens de acceso, incrustados a veces dentro del código fuente o el entorno de desarrollo, representando un riesgo significativo de seguridad.
+    Riesgos de conformidad: Existe el peligro de que estas herramientas incorporen en sus sugerencias de código material con derechos de autor de otras compañías, lo cual puede resultar en violaciones de copyright y acusaciones de robo de propiedad intelectual.
+    "Shadow LLMs": La facilidad de acceso a una inmensa variedad de asistentes IA, algunos de ellos gratuitos, dificulta para las empresas el seguimiento y aseguramiento del uso seguro de estos asistentes, introduciendo así "shadow LLMs" dentro de la organización.
+    Código malicioso: Hay un riesgo de que los asistentes generen código malicioso, especialmente si el código en el que fueron entrenados incluía software dañino.
+    Riesgo de "alucinación": Los asistentes pueden "alucinar", o generar información falsa o poco fiable, como dependencias de software inexistentes, lo que podría ser aprovechado por actores maliciosos para introducir paquetes maliciosos en las aplicaciones.
+
+Y es que aún es un tema en el que existe mucha desinformación. Las preguntas más comunes y a las que vamos a dar respuesta:
+
+    ¿Es posible que infrinja derechos de autor usando las recomendaciones del asistente?
+    ¿Hay riesgo de que la propiedad intelectual de la compañía quede expuesta si mi código ha sido utilizado para entrenar estos asistentes?
+
+
+Uso de mis datos y propiedad intelectual para entrenar modelos
+
+La mayoría de herramientas en versiones de pago NO utilizan tus datos para entrenar, esté activado por defecto o no.
+Github Copilot
+
+Copilot for Business does not retain any prompts—including code and other context used for the purposes of providing suggestions—for training its models or any other development of Microsoft or GitHub products. Prompts are discarded once a suggestion is returned.
+
+Cursor
+
+If you enable "Privacy Mode" in Cursor's settings, none of your code will ever be stored by us or any third-party (except for OpenAI which persists the prompts we send to them for 30 days for trust and safety, unless you're on the business plan).
+
+If you choose to keep Privacy Mode off, we may save prompts / collect telemetry data to improve the product.
+
+TabNine
+
+Tabnine NEVER stores or shares any of your code. Any action that shares your code with the Tabnine servers for the purpose of private code models (part of enterprise) requires explicit opt-in. Tabnine does not retain any user code beyond the immediate time frame required for training models. Private code models created by Tabnine Enterprise are only accessible by your team members.
+ 
+
+https://marketplace.eclipse.org/content/tabnine-ai-assistant-chat-software-developers#:~:text=Complete%20code%20privacy&text=Tabnine%20NEVER%20stores%20or%20shares,frame%20required%20for%20training%20models.
+
+
+Soporte legal e indemnizaciones en caso de que haya problemas de copyright
+
+Respecto a utilizar por accidente código propietario de terceros y enfrentarte a sanciones económicas, también se están intentando poner medidas:
+Google Duet AI
+
+You can expect Google Cloud to cover claims, like copyright infringement, made against your company, regardless of whether they stem from the generated output or Google's use of training data to create our generative AI models.
+
+Github copilot
+
+GitHub Copilot Business and GitHub Copilot Enterprise customers are entitled to IP indemnification from GitHub for GitHub Copilot’s unmodified suggestions when the duplicate detection filter setting is set to “Block”. In other words, if you enable this feature, we will defend you against the copyright claim in court.
+
+En los términos y condiciones del producto Github Copilot (https://github.com/customer-terms/github-copilot-product-specific-terms) está la definición original:
+
+Defense of Third Party Claims. If your Agreement provides for the defense of third party claims, that provision will apply to your use of GitHub Copilot, including to the Suggestions you receive. Notwithstanding any other language in your Agreement, any GitHub defense obligations related to your use of GitHub Copilot do not apply if you have not set the Duplicate Detection filtering feature available in GitHub Copilot to its “Blocked” setting. You can learn how to enable the Duplicate Detection filter at gh.io/cfb-dd.
+
+Como puedes ver, las compañías están intentando hacer frente a los temores que tienen las empresas respecto a posibles problemas legales, sea por uso propio de contenido licenciado, o por la publicación a terceros de su propia propiedad intelectual. No en vano es el mayor escollo para la adopción generalizada de este tipo de soluciones en grandes empresas, donde está realmente el potencial beneficio económico para estos asistentes. Y para ello incluso se atreven a cubrirte legalmente en caso de que recibas alguna demanda.
+
+Sin embargo, al menos de momento, estos términos pueden ser ambiguos de cara al uso real de las compañías, por lo que tampoco podemos delegar toda la responsabilidad y asumir que una empresa como Github (Microsoft) o Google nos ayudará de buena fe y en primera instancia:
+
+    ¿Qué significa código no modificado?
+    ¿Qué implica codigo no integrado?
+    ¿Si adapto minimamente, como un nombre de variable, ya están exentos de responsabilidad?
+    ¿Cómo podremos probarlo para que nos apoyen?
+
+Más detalles desde un punto de vista experto en:

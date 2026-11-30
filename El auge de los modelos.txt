@@ -1,0 +1,46 @@
+El auge de los modelos LLM locales 
+
+¿Por qué son una alternativa a los modelos comerciales?
+
+Los modelos open source ya están plantando batalla a las soluciones comerciales en la nube, ya que las ventajas son demasiado relevantes como para obviarlas (especialmente por grandes corporaciones):
+
+    El coste mensual se reduce drásticamente, pasando a ser solo el coste de la electricidad (más la potencial inversión en equipamiento hardware si no es suficiente con los dispositivos de usuario)
+    No requiere estar conectado a Internet. Pueden utilizarse sin red, o como mucho conectado a la intranet si el LLM corre en hardware compartido por la empresa
+    Es totalmente privado. La información no sale del dispositivo o de los servidores de la empresa.
+
+Hasta hace no mucho, la calidad de los LLMs open source, unido a la velocidad de respuesta en dispositivos de usuario, lo hacían inviable. A día de hoy:
+
+    Hay modelos open source, como DeepSeek-Coder-V2, que compiten cara a cara con los mejores modelos comerciales como GPT4-Turbo, incluso superándolos en tareas de programación y matemáticas
+    
+    Ejecutando LLM en dispositivos de usuario: modelos mini
+
+Modelos aplicados a un nicho concreto, como en este caso la programación, y una mayor optimización con nuevas técnicas, han permitido mantener la potencia y reducir el tamaño. Así, ahora mismo es factible utilizar dispositivos de usuario sin una GPU potente especializada en IA para tener una velocidad de procesamiento y respuesta más que decente (incluso en dispositivos móviles)
+
+    Phi-3 mini de Microsoft. Un modelo de 3.8B de parámetros que rinde como GPT-3.5. En un iPhone con un procesador A16 Bionic lograron 12 tokens por segundo, una fluidez más que suficiente.
+
+    Apple Intelligence en iPhone, iPad y Mac. Usa un modelo híbrido cliente-servidor, resolviendo la mayoría de tareas desde el propio dispositivo con un modelo de 3B de parámetros. Aunque se nutre del contexto de todas las aplicaciones para aportar su valor, aseguran que la privacidad no será un problema.
+    
+    Ejecutando LLM en red: caso Exo
+
+Exo es una herramienta revolucionaria que permite unificar múltiples dispositivos en una sola potencia de cómputo distribuida. Con Exo, puedes aprovechar la GPU de distintos dispositivos, como iPhone, iPad, Android, Mac, NVIDIA, Raspberry Pi, y prácticamente cualquier otro hardware compatible, para ejecutar modelos de lenguaje en local sin depender de la nube.
+¿Qué es Exo y cómo funciona?
+
+Exo actúa como un coordinador de recursos de hardware, permitiendo que múltiples dispositivos compartan su capacidad de procesamiento. Esto significa que puedes ejecutar modelos de inteligencia artificial en local utilizando la potencia combinada de tus dispositivos en red, sin necesidad de servidores externos.
+Beneficios de usar Exo para modelos LLM locales
+
+    Ejecución en privado: Mantén la seguridad y privacidad de tus datos sin depender de servidores en la nube.
+    Escalabilidad horizontal: Aprovecha múltiples dispositivos para mejorar la capacidad de cómputo.
+    Bajo costo: Usa el hardware que ya tienes en lugar de pagar por instancias en la nube.
+    Portabilidad: Corre modelos en cualquier parte, incluso sin conexión a internet.
+
+⚠️ Nota importante: Exo es un software experimental.
+
+Ejecutar asistente de código LLM en local con CodeGPT
+
+Daniel Ávila es el CTO y co-fundador de CodeGPT, , uno de los asistentes de código más potentes y versátiles del mercado. 
+
+Una de las funciones clave de este asistente es la posibilidad de usar diferentes modelos, tanto comerciales, como (aquí está lo interesante) open source en local.
+
+En este video te mostrará en solo 7 minutos como arrancar con CodeGPT, y además hacerlo con un modelo LLM local, es decir, sin necesidad de estar conectado a la red, sin coste, y totalmente privado. El modelo seleccionado es precisamente DeepSeek-Coder, uno de los mejores modelos para programación.
+
+    Recuerda que tendrás acceso gratuito durante 4 meses a la versión Teams de CodeGPT. Tienes las instrucciones en la siguiente sección

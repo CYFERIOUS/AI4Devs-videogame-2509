@@ -1,0 +1,52 @@
+Mejores prácticas de seguridad en la interacción con LLMs
+
+En el tema 6 veremos a fondo algunas de las mejores prácticas de ciberseguridad (independientemente del uso de asistentes IA), como el concepto de seguridad por diseño o seguridad a la izquierda (shift-left security). También veremos cómo los asistentes IA nos pueden ayudar a implementar dichas prácticas de manera sistemática y sin tener tanta dependencia en el conocimiento en ciberseguridad de los desarrolladores del equipo.
+
+En esta sección, sin embargo, vamos a explorar diferentes alternativas para mitigar o evitar por completo la fuga de información sensible de la organización en el uso (o construcción) de LLMs y asistentes IA.
+
+
+1. De-identificación
+
+La primera alternativa es utilizar la de-identificación de todo dato personal, confidencial o sensible en las interacciones con LLMs.
+
+La de-identificación (o anonimización) es el proceso de eliminar o modificar información personal identificable (PII por sus siglas en inglés) de un conjunto de datos para proteger la privacidad de las personas. 
+
+Esto se logra eliminando nombres, direcciones u otros datos sensibles que puedan identificar a individuos específicos. 
+
+Se apoya en el concepto de Privacy Data Vault, y aplica no sólo a la interacción con LLMs. Es un concepto en boga con los crecientes requisitos de privacidad de la información en internet, especialmente por directivas como GDPR de la que hemos hablado en el módulo anterior. Un ejemplo de cómo funciona un Privacy Data Vault:
+
+Esto es muy relevante en la fase de inferencia, que es cuando interactuamos con el LLM a través de prompts, adjuntando ficheros, etc. para obtener un resultado.
+
+Si tu organización entrena su propio modelo de inteligencia artificial, la fase de entrenamiento es un paso fundamental, y a la vez el de mayor riesgo a la hora de filtrar información sensible o confidencial. Para evitar exponer esta información a terceros, o a empleados sin las credenciales requeridas, es esencial atajar el problema de raiz, evitando que estos contenidos ni siquiera lleguen al modelo. Para resolverlo, tenemos 2 alternativas:
+1. Usar de-identificación
+
+Es un paso similar al descrito anteriormente, pero en este caso a la hora de entrenar el modelo o realizar fine-tuning.
+
+Aquí podemos ver un diagrama sencillo de ejemplo extraido de Skyflow, expertos en privacidad y data vaults:
+
+2. Usar contenido sintético para el entrenamiento
+
+Si es absolutamente necesario introducir cierta información sensible en lugar de tokens para mejorar el rendimiento del modelo, una opción es usar contenido sintético (ficticio) para asegurar que no hay fugas de información en la fase de recuperación o inferencia.
+
+El contenido sintético es información generada artificialmente en lugar de obtenida a través de eventos del mundo real. Para medir la calidad de estos datos, se compara la base de datos sintética con la real evaluando aspectos como la adherencia a límites, la similitud en correlaciones y el riesgo de privacidad que podrían predecir. 
+
+Algunas ventajas del contenido sintético:
+
+    Menos riesgos de filtrar información sensible: dado que no corresponden directamente a eventos o personas reales, se reduce significativamente el riesgo de desanonimización y otros problemas de privacidad asociados con los datos reales.
+
+    Menos imprecisiones y errores por mala calidad del dato: Los datos sintéticos se pueden desarrollar para garantizar una alta calidad de la información, incluyendo la corrección automática de etiquetas erróneas y el completado de valores ausentes. 
+
+    Reducir sesgos culturales presentes en los datos: Los datos reales a menudo reflejan sesgos culturales que pueden influir negativamente en los algoritmos que se entrenan con estos. Los datos sintéticos, por otro lado, pueden diseñarse usando definiciones estadísticas de equidad para abordar y corregir estos sesgos desde la base, es decir, desde el propio conjunto de datos. 
+    Un ejemplo: si por pura probabilidad hay un cierto catálogo de contenidos con un 90% de autoría masculina, y solo un 10% femenina, se podría cambiar la distribución acorde a lo que necesitemos.
+
+Una de las herramientas referentes en de-identificación y generación de contenido sintético es Gretel.ai. En este video puedes ver cómo en menos de 60 segundos es posible obtener 5.000 muestras sintéticas de datos similares a los que tenemos de referencia, tan fácil como cargar nuestro archivo. Y al finalizar, nos analiza la calidad de la muestra generada:
+
+3. Ejecutar los LLMs de manera privada en tu propia infraestructura
+
+Esta aproximación será cada vez más relevante, una vez los modelos LLM open source han mejorado sus prestaciones llegando a rendimientos equivalentes al de los mejores modelos comerciales, y se ha facilitado el acceso a herramientas de entrenamiento, fine-tuning, despliegue y monitorización (además de servicios que facilitan el proceso).
+
+Por ejemplo, con el Registro de modelos Snowpark de Snowflake, puedes tomar un LLM de código abierto cualquiera y ejecutarlo dentro de un contenedor en tu cuenta de Snowflake. Esto te permite capacitar al LLM utilizando tus datos en un entorno seguro.
+
+Estas son algunas de las prácticas más extendidas a la hora de trabajar con LLMs, ya sea a nivel usuario o como parte del producto de la organización, para garantizar la privacidad de usuarios y empleados, y la protección de la propiedad intelectual.
+
+Si quieres saber más sobre alguna de ellas, te toca a ti llegar a la información (y compartirla con tus compañer@s) en el ejercicio de este módulo "Aprendiendo sobre privacidad con la IA".
